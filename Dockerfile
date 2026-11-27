@@ -1,7 +1,5 @@
-# Etapa 1: compilar con Maven 2026
-FROM eclipse-temurin:21-jdk AS buildstage
-
-RUN apt-get update && apt-get install -y maven
+# Etapa 1: compilar con Maven
+FROM maven:3.9-eclipse-temurin-21 AS buildstage
 
 WORKDIR /app
 
@@ -11,7 +9,7 @@ COPY src /app/src
 RUN mvn clean package -DskipTests
 
 # Etapa 2: imagen final
-FROM eclipse-temurin:21-jdk
+FROM eclipse-temurin:21-jre
 
 COPY --from=buildstage /app/target/ms-secucloud-1.0.0.jar /app/app.jar
 
